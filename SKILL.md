@@ -25,6 +25,7 @@ Criterio: que se vea **de ese cliente y no de otro**. Correr `$PY $MSK/scripts/b
 - **Estilo**: `shapes` = `blobs` (orgánico) · `rings` · `dots` · `clean`; `grid` true para técnico/datos; `radius` 10–48 (más redondo = más amable); `grain` true.
 - **Subtítulos**: `on: true`, `upper` como el display si es enérgico, `size` 62–68.
 - **Voz**: según quién es la persona de la marca (del texto: "soy psicóloga" → mujer; "soy kinesiólogo" → hombre; si es una empresa o no se sabe, mujer). Guardarla en brand.json como `"voice": {"id": "mujer"}` o `{"id": "hombre"}` (así /motion la usa sin preguntar). **Si Gus pasó audio del cliente**, después del paso 3 se clona (ver *Voz del cliente*) y esa voz reemplaza a mujer/hombre.
+- **Motor de los videos** (lo usa /motion en todos los videos de la marca, salvo pedido puntual): elegir uno según el tono y el rubro y guardarlo en brand.json como `"motion": {"modo": "<placas|libre|bang|dibujo>", "estilo": "<slug>"}` (`estilo` solo para `dibujo`). `placas` = catálogo de placas con datos y tipografía (institucional, directo); `libre` = protagonista ilustrado dibujado en canvas (cálido, metáforas); `bang` = motion gráfico de producto, cámara y tipografía cinética (tecnología, clínicas, enérgico); `dibujo` = ilustración con textura de papel, pintada en uno de 83 estilos (cálido, humano, premium; elegir el estilo en `$MSK/reference/dibujo-estilos.md` mirando 2–3 miniaturas de `$MSK/vendor/claude-drawing/docs/thumbs/` y que respete la paleta). Si no hay un motivo claro, no poner `motion` (queda el default de Gus). Decirle a Gus en una línea cuál se eligió y por qué; cambiarlo después: `$PY $MSK/scripts/brand.py modo <slug> <modo> [estilo]`.
 
 ## 3 · Guardar
 1. `~/.config/motion/brands/<slug>/brand.json` (si hay logo, copiarlo ahí como `logo.png`/`logo.svg` y poner `"logo": "logo.png"`; si no, `null`):
@@ -36,6 +37,7 @@ Criterio: que se vea **de ese cliente y no de otro**. Correr `$PY $MSK/scripts/b
  "logo":null,
  "style":{"grain":true,"grid":false,"shapes":"blobs","radius":36,"progress":false},
  "captions":{"on":true,"upper":false,"size":64},
+ "motion":{"modo":"dibujo","estilo":"editorial"},
  "notes":"<1 línea de uso: qué color manda, qué evitar>"}
 ```
 2. `$PY $MSK/scripts/brand.py setup <slug>` → baja las fuentes y chequea contraste. Corregir todos los ⚠️ (ajustar el hex, no ignorarlos) y repetir.
