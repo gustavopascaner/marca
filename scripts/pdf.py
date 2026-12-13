@@ -2,6 +2,7 @@
 """PDF de presentación de la marca: la misma propuesta que la landing, en placas verticales 9:16 para leer en el celular (una sección por placa), con su marca y sin texturas (igual que la web).
 uso: python3 -I pdf.py <web.json> <slug> --out=<archivo.pdf> [--foto=<imagen>] [--url=<web del cliente>] [--sin-url]
 Lee el mismo web.json que landing.py (ver su docstring). Para el PDF suma, opcional, en "contacto":
+  "qr_texto":"Escaneá para escribirme" (opcional, texto bajo el QR)
   "mensaje_pdf":"Hola …, vi tu presentación y …"   → texto precargado del WhatsApp que sale del PDF (sin él usa "mensaje" y avisa)
 CTA en la última placa: botón con link (wa.me + mensaje_pdf; si no hay WhatsApp, email), QR del mismo link y el número escrito;
 en el pie de cada placa el contacto con link y, en la última, la URL de la landing (landing.misterrobot.net/<slug>/ o --url).
@@ -75,8 +76,10 @@ def main():
     S = []   # (clase, contenido)
     h = w['hero']
     long_h = len(re.sub(r'\*', '', h.get('titulo', ''))) > 60
-    S.append((f'cover{" grid-bg" if st.get("grid") else ""}',
-              f'{L.deco(st.get("shapes", "clean"), c)}<span class="wordmark">{mark}</span><div class="hero-txt">{kick(h.get("kicker"))}'
+    logo_bg = logo and b.get('logo_fondo')   # el logo trae fondo de color: franja de ese color arriba de la portada
+    mark_var = f' style="--logo-bg:{html.escape(logo_bg)}"' if logo_bg else ''
+    S.append((f'cover{" grid-bg" if st.get("grid") else ""}{" sobre-logo" if logo_bg else ""}',
+              f'{L.deco(st.get("shapes", "clean"), c)}<span class="wordmark"{mark_var}>{mark}</span><div class="hero-txt">{kick(h.get("kicker"))}'
               f'<h1{" class=wide" if long_h else ""}>{t(h["titulo"])}</h1><p class="lead">{t(h.get("bajada"))}</p></div>'))
     if w.get('dolor'):
         x = w['dolor']
@@ -105,12 +108,12 @@ def main():
                   + '</div></div>'))
     faq = w.get('faq') or []
     for i in range(0, len(faq), 4):   # 4 preguntas por placa
-        S.append(('s-tint' if not w.get('metodo') else '', f'<span class="kicker">Preguntas frecuentes</span><h2>Lo que suelen preguntarme</h2><div class="faqs">'
+        S.append(('s-tint' if not w.get('metodo') else '', f'<span class="kicker">Preguntas frecuentes</span><h2>' + L.t(w.get('faq_titulo', 'Lo que suelen preguntarme')) + '</h2><div class="faqs">'
                   + ''.join(f'<div><h3>{t(q["q"])}</h3><p>{t(q["a"])}</p></div>' for q in faq[i:i + 4]) + '</div>'))
     x = w['cierre']
     caja = ''
     if href:
-        cap = 'Escaneá para escribirme por WhatsApp' if wa_num else 'Escaneá para escribirme'
+        cap = k.get('qr_texto') or ('Escaneá para escribirme por WhatsApp' if wa_num else 'Escaneá para escribirme')
         dato = html.escape(wa_num or k.get('email', ''))
         caja = (f'<div class="qr"><a href="{html.escape(href)}">{qr.svg(href, fg=c["dark"])}</a><p class="cap">{cap}</p>'
                 f'<a class="num" href="{html.escape(href)}">{dato}</a></div>')

@@ -53,6 +53,10 @@ p{margin:0 0 .8em;text-wrap:pretty}
 .cover .wordmark img{height:72px;width:auto}
 .deco{position:absolute;inset:0;pointer-events:none;z-index:0!important}
 .deco svg{position:absolute;right:-220px;top:150px;width:1000px;height:auto}
+/* logo con fondo propio (brand.json → logo_fondo): franja de ese color arriba de la portada */
+.cover.sobre-logo .wordmark{top:0;left:0;right:0;height:400px;padding:30px 88px;background:var(--logo-bg);z-index:1}
+.cover.sobre-logo .wordmark img{height:340px}
+.cover.sobre-logo .deco svg{top:450px;right:-140px;width:620px}
 
 /* bloques que en la web van en dos columnas: acá una debajo de la otra */
 .cols{display:flex;flex-direction:column;gap:40px}

@@ -10,10 +10,11 @@ Sale una carpeta lista (las capturas para revisar quedan al lado: web_desktop.pn
    "metodo":{"kicker":"…","titulo":"…","pasos":[{"titulo":"…","texto":"…"}]},
    "para_quien":{"titulo":"…","texto":"…","items":["…"]},
    "sobre":{"kicker":"…","titulo":"…","texto":["…"],"diferenciales":["…"]},
-   "faq":[{"q":"…","a":"…"}],
+   "faq":[{"q":"…","a":"…"}], "faq_titulo":"Lo que suelen preguntarme" (opcional; p. ej. en plural para una empresa),
    "cierre":{"titulo":"…","texto":"…","cta":"…"},
    "contacto":{"whatsapp":"+54 9 11 …","mensaje":"Hola, …","email":"…","instagram":"usuario","web":"…","direccion":"…"}}
 Contacto: solo lo que esté en el material del cliente; sin datos, los botones van a #contacto y se avisa.
+Logo con fondo de color: brand.json → "logo_fondo":"#hex" (el color exacto de su borde) → barra de ese color y logo más grande; "logo_escala":0.7 lo achica (1 = tamaño normal).
 """
 import html, json, os, re, shutil, subprocess, sys, urllib.parse
 from datetime import date
@@ -108,6 +109,8 @@ def tema(b, bd, out):   # @font-face (copia las fuentes a out/fonts) + variables
         avisos.append(f'⚠️  accent {c["accent"]} con texto {on_acc}: contraste {cr(c["accent"], on_acc):.1f} < 3 (botones)')
     hl = legible(c['accent'], c['light'], c['dark'], 3)
     acc_txt = legible(c['accent'], c['light'], c['dark'], 4.5)
+    if (b.get('web') or {}).get('color_exacto'):   # el cliente exige su color tal cual: resaltados e íconos sin oscurecer
+        hl = acc_txt = c['accent']
     hl_dark = next((x for x in (c['accent'], c['accent2']) if cr(x, c['dark']) >= 3), None) or legible(c['accent'], c['dark'], c['light'], 3)
     fam = lambda r: f"'{F[r]['family']}'," + ('ui-monospace,monospace' if r == 'mono' else 'system-ui,sans-serif')
     d = F['display']
@@ -214,7 +217,7 @@ def main():
                  + (f'<ul class="diffs">' + ''.join(f'<li>{t(i)}</li>' for i in x.get('diferenciales', [])) + '</ul>' if x.get('diferenciales') else '')
                  + '</div></div></section>')
     if w.get('faq'):
-        S.append('<section class="faq"><div class="narrow"><span class="kicker">Preguntas frecuentes</span><h2 class="rv">Lo que suelen preguntarme</h2>'
+        S.append('<section class="faq"><div class="narrow"><span class="kicker">Preguntas frecuentes</span><h2 class="rv">' + t(w.get('faq_titulo', 'Lo que suelen preguntarme')) + '</h2>'
                  + ''.join(f'<details class="rv"><summary>{t(q["q"])}</summary><p>{t(q["a"])}</p></details>' for q in w['faq']) + '</div></section>')
     x = w['cierre']
     S.append(f'<section class="s-accent close" id="contacto"><div class="wrap"><h2 class="rv">{t(x["titulo"])}</h2>'
@@ -231,6 +234,9 @@ def main():
     if k.get('direccion'):
         links.append(f'<span>{html.escape(k["direccion"])}</span>')
     mark = f'<img src="{logo}" alt="{html.escape(nombre)}">' if logo else html.escape(nombre)
+    logo_bg = logo and b.get('logo_fondo')   # el logo trae fondo de color: la barra va de ese color y el logo más grande
+    logo_k = float(b.get('logo_escala') or 1)   # brand.json → "logo_escala": 0.7 achica el logo de la barra
+    nav_cls, nav_var = (' sobre-logo', f' style="--logo-bg:{html.escape(logo_bg)};--logo-k:{logo_k:g}"') if logo_bg else ('', '')
     seo = w.get('seo') or {}
     title = seo.get('titulo') or nombre
     desc = seo.get('descripcion') or re.sub(r'\*', '', h.get('bajada', ''))
@@ -252,7 +258,7 @@ def main():
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<header class="nav"><div class="wrap"><a class="wordmark" href="#">{mark}</a>{btn(h.get("cta_corto", "Contacto"))}</div></header>
+<header class="nav{nav_cls}"{nav_var}><div class="wrap"><a class="wordmark" href="#">{mark}</a>{btn(h.get("cta_corto", "Contacto"))}</div></header>
 <main>
 {chr(10).join(S)}
 </main>

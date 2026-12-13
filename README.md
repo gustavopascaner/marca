@@ -33,6 +33,7 @@ En Claude Code: `/marca` + la propuesta de valor (texto o archivo). Opcional: lo
 | `scripts/captura.js` | Capturas desktop/mobile de la landing para revisarla |
 | `assets/hosting.json` | Hosting común de las landings (sin contraseña) |
 | `assets/web/base.css` | Plantilla fija de la landing |
+| `assets/guiones/GUIA.md` | Cómo escribir los 20 guiones para reels (paso 5c) |
 | `assets/story.js` | Placas sincronizadas con la locución |
 | `assets/scenes.js` | Placas a medida: `paleta` y `tipos` |
 | `assets/locucion/` | Locución fija (`voice.wav`, `words.json`, guion en `script.json`) |
