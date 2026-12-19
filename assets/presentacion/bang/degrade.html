@@ -1,0 +1,22 @@
+<style>#bg{position:absolute;inset:0;background:linear-gradient(180deg,#0c1513,#122a25 60%,#0a1210)}.h{color:#f7ebe4}</style>
+<div id="stage"><div id="bg"></div><div id="world"><svg id="scene"><defs>
+<radialGradient id="gA" cx="50%" cy="100%" r="95%"><stop offset="0" stop-color="#e98f7d"/><stop offset=".35" stop-color="#2f8f7c"/><stop offset="1" stop-color="#0d211d"/></radialGradient>
+<radialGradient id="gG"><stop offset="0" stop-color="#ffe2c4" stop-opacity=".95"/><stop offset=".25" stop-color="#f08f7c" stop-opacity=".5"/><stop offset="1" stop-color="#f08f7c" stop-opacity="0"/></radialGradient>
+<radialGradient id="gO" cx="38%" cy="34%"><stop offset="0" stop-color="#fffaf2"/><stop offset=".5" stop-color="#f6b09c"/><stop offset="1" stop-color="#c25b55"/></radialGradient>
+<linearGradient id="gP" x1="0" x2="1"><stop offset="0" stop-color="#fff0dc" stop-opacity=".95"/><stop offset="1" stop-color="#e5736b" stop-opacity=".45"/></linearGradient><filter id="fb" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="14"/></filter></defs><g id="arcs"></g><g id="pl"></g></svg></div>
+<div id="hud"><div class="h accent" id="h1" data-t="Tu consultorio" style="top:250px;font-size:150px"></div><div class="h accent" id="h2" data-t="una vez por mes" style="top:260px;font-size:128px"></div><div class="h accent" id="h3" data-t="todas las semanas" style="top:260px;font-size:128px"></div><div class="h accent" id="h4" data-t="florece" style="top:215px;font-size:230px"></div></div></div>
+<!--JS-->
+GRAIN.op=.2;const A=$('#arcs'),R=rng(4);
+const arcs=[0,1,2,3,4].map(i=>svg('path',{fill:'url(#gA)'},A)),glow=svg('circle',{fill:'url(#gG)'},$('#pl')),stem=svg('path',{fill:'none',stroke:'#9fe0c8','stroke-width':6,'stroke-linecap':'round'},$('#pl')),lv=[0,1,2,3].map(()=>svg('path',{d:leafD(170,.36),fill:'#58b79d',opacity:.8},$('#pl')));
+const pt=Array.from({length:16},(_,i)=>svg('path',{d:leafD(i<8?250:165,.34),fill:'url(#gP)'},$('#pl'))),orb=svg('circle',{fill:'url(#gO)'},$('#pl')),mo=Array.from({length:60},()=>({x:R()*1080,y:R()*1920,v:20+R()*40,r:1.5+R()*3.5,e:svg('circle',{fill:'#ffe2c4'},$('#pl'))}));
+txtIn('#h1',.5,{dur:.9});txtOut('#h1',2.75);txtIn('#h2',3.5,{st:.16});txtOut('#h2',6);txtIn('#h3',6.85,{st:.2});txtOut('#h3',8);txtIn('#h4',8.25,{dir:'scale',dur:.9});
+camSet({s:1.7,fx:540,fy:1080});shot(.1,1.8,{s:1,fy:960});shot(4.3,1.6,{s:1.22,fy:1120});shot(6.3,1.6,{s:1,fy:960});shot(8.2,2.2,{s:1.1,fy:900});
+ON(t=>{const dim=ramp(t,4.5,5.5)*(1-ramp(t,6.9,8)),bl=EZ.p3o(cl((t-8.15)/1.3)),lit=1-.82*dim+.35*bl;
+ arcs.forEach((e,i)=>{const w=620-i*112+8*Math.sin(t*.9+i),y=520+i*165-30*bl*(5-i)*.3,b=2000;e.setAttribute('d',`M${540-w} ${b}L${540-w} ${y+w}A${w} ${w} 0 0 1 ${540+w} ${y+w}L${540+w} ${b}Z`);e.setAttribute('opacity',cl((t-i*.12)/.5)*(.35+.65*cl(lit)));});
+ const yo=lerp(1130,1300,dim)-170*bl+10*Math.sin(t*1.5),yb=1540;glow.setAttribute('cx',540);glow.setAttribute('cy',yo);glow.setAttribute('r',Math.max(1,(380+30*Math.sin(t*2)+330*bl)*(1-.75*dim)));
+ const bx=90*dim;stem.setAttribute('d',`M540 ${yb}C540 ${yb-150} ${540-bx} ${yo+160} ${540+bx*.6} ${yo}`);stem.setAttribute('opacity',.8*cl((t-.8)/.6));
+ lv.forEach((e,i)=>{const s=i%2?1:-1,y=yb-90-i*75*(1-dim*.4),k=cl((t-1-i*.15)/.6);e.setAttribute('transform',`translate(540 ${y}) rotate(${s>0?-35+dim*95:-145-dim*95}) scale(${(k*(1-.35*dim)).toFixed(3)})`);e.setAttribute('opacity',.85-.5*dim);});
+ pt.forEach((e,i)=>{const k=EZ.bo(cl((bl*1.5-(i%8)*.05)-(i<8?0:.15)));e.setAttribute('transform',`translate(${540+bx*.6} ${yo}) rotate(${i*45+(i<8?0:22)+t*6}) scale(${Math.max(.001,k)})`);e.setAttribute('opacity',t>8.1?.9:0);});
+ orb.setAttribute('cx',540+bx*.6);orb.setAttribute('cy',yo);orb.setAttribute('r',62*EZ.bo(cl((t-.1)/.7))*(1-.4*dim)+6*Math.sin(t*2.4));orb.setAttribute('opacity',1-.45*dim);
+ mo.forEach(m=>{const y=((m.y-t*m.v)%1920+1920)%1920;m.e.setAttribute('cx',m.x+12*Math.sin(t+m.y));m.e.setAttribute('cy',y);m.e.setAttribute('r',m.r);m.e.setAttribute('opacity',(.12+.6*bl)*(1-dim*.8));});});
+function TONE(){return 'dark';}

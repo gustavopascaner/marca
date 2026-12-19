@@ -1,0 +1,28 @@
+<style>#bg{position:absolute;inset:0;background:#f3c14b}.bl{position:absolute;transform-origin:50% 50%}.k{position:absolute;transform-origin:0 50%;white-space:nowrap;font-family:var(--f-display);font-weight:700;line-height:.86;text-transform:uppercase}</style>
+<div id="stage"><div id="bg"></div><div id="w0"></div><svg id="scene" style="position:absolute;inset:0;width:1080px;height:1920px;overflow:visible"></svg></div>
+<!--JS-->
+const w0=$('#w0');GRAIN.op=.1;
+const bl=(c,w,h)=>{const e=document.createElement('div');e.className='bl';e.style.cssText+=`;background:${c};width:${w}px;height:${h}px;left:0;top:0`;w0.appendChild(e);return e;};
+const tx=(s,size,c,par=w0)=>{const e=document.createElement('div');e.className='k';e.textContent=s;e.style.cssText+=`;font-size:${size}px;color:${c};left:0;top:0`;par.appendChild(e);return e;};
+const put=(e,x,y,r=0,s=1,o=1,sy=s)=>{e.style.transform=`translate(${x}px,${y}px) rotate(${r}deg) scale(${s},${sy})`;e.style.opacity=o;};
+// A: tu consultorio es como una planta
+const a1=bl('#347F70',1300,760),a2=bl('#CC736E',760,900),a3=bl('#2D2729',1600,560);
+const t1=tx('Tu',330,'#f3c14b'),t2=tx('consultorio',176,'#fff6ee'),t3=tx('es como una',150,'#2D2729'),t4=tx('planta',300,'#347F70');
+// B: se seca
+const b1=bl('#2D2729',1400,2100),b2=bl('#CC736E',1300,520),t5=tx('1 vez',400,'#f3c14b'),t6=tx('por mes',225,'#fff6ee');
+const SECA=[...'SE SECA'].map(c=>tx(c,330,'#2D2729'));
+// C: todas las semanas / florece
+const c1=bl('#EFDED8',1400,2100),c2=bl('#347F70',1400,700);const ROW=[0,1,2,3].map(i=>tx('todas las semanas',111,['#347F70','#CC736E','#2D2729','#347F70'][i]));
+const d1=bl('#CC736E',1500,2200),t7=[...'FLORECE'].map(c=>tx(c,300,'#fff6ee'));
+const d2=bl('#2D2729',1500,700);const sc=$('#scene'),fl=[[180,420,190],[880,520,230],[260,1380,240],[860,1370,170],[540,250,130]].map((f,k)=>{const g=svg('g',{},sc);for(let i=0;i<6;i++)svg('path',{d:leafD(f[2],.45),fill:k%2?'#f3c14b':'#347F70',transform:`rotate(${i*60})`},g);svg('circle',{r:f[2]*.3,fill:'#2D2729'},g);return g;});
+// cada letra de la última palabra ocupa su ancho real, centradas en el cuadro
+let XF=null;const anchos=()=>{const w=t7.map(e=>e.offsetWidth),s=w.reduce((a,b)=>a+b,0),k=Math.min(1,960/s);let x=540-s*k/2;return{k,x:w.map(v=>{const r=x;x+=v*k;return r;})};};
+ON(t=>{XF=XF||anchos();const i=(a,d=.55)=>EZ.p4o(cl((t-a)/d)),sh=Math.sin(t*1.3)*6;
+ const oA=t<3?1:0;put(a1,-110,lerp(-900,250,i(0,.6))+sh,-5,1,oA);put(a2,lerp(1200,460,i(1.1)),960-sh,6,1,oA);put(a3,lerp(-1700,-220,i(1.3)),1440+sh,-4,1,oA);
+ put(t1,lerp(-500,80,i(.2)),330,-5,1,oA);put(t2,lerp(1100,62,i(.42)),640+sh,-5,1,oA);put(t3,lerp(-900,90,i(1.1)),900,3,1,oA);put(t4,lerp(1200,66,i(1.68,.5)),1060,-4,1+.03*Math.sin(t*4)*ramp(t,2,2.3),oA);t4.style.color=t>1.6?'#fff6ee':'#347F70';
+ const oB=t>=2.8&&t<6.3?1:0,u=i(2.8,.5);put(b1,lerp(1300,-160,u),-90,lerp(12,0,u),1,oB);put(t5,lerp(1200,90,i(3.2)),330+sh,-4,1,oB);put(t6,lerp(-900,130,i(3.75)),690,-4,1,oB);
+ const v=i(4.6,.4);put(b2,lerp(-1500,-110,v),990-sh,-4,1,oB);SECA.forEach((e,k)=>{const f=EZ.p2i(cl((t-5.05-k*.07)/.75)),x0=[70,215,330,395,545,690,835][k];put(e,x0,1085-k*9.5+f*(310+k*9),-4+f*(k%2?38:-30),v,oB*(t>4.65?1:0),v*(1-.28*f));});
+ const oC=t>=6.1?1:0,q=i(6.1,.5);put(c1,-160,lerp(2000,-90,q),lerp(-9,0,q),1,oC);put(c2,-160,lerp(2300,1250,i(6.25)),-5,1,oC);ROW.forEach((e,k)=>put(e,lerp(k%2?1200:-1200,46,i(6.75+k*.2,.5))+(k%2?-1:1)*sh*1.5,360+k*185,-3,1,oC));
+ const oD=t>=8.1?1:0,z=i(8.1,.45);put(d1,-210,lerp(2000,-140,z),lerp(8,0,z),1,oD);put(d2,-200,lerp(2300,1500,i(8.2)),-4,1,oD);t7.forEach((e,k)=>{const p=EZ.bo(cl((t-8.25-k*.05)/.45));put(e,XF.x[k],760+Math.sin(t*3+k)*8-40*pulse(t,8.9+k*.05,.5),0,p*XF.k,oD);});
+ fl.forEach((g,k)=>{const p=EZ.bo(cl((t-8.4-k*.1)/.5)),f=[[180,420],[880,500],[230,1270],[860,1230],[540,240]][k];g.setAttribute('transform',`translate(${f}) rotate(${t*22*(k%2?-1:1)}) scale(${Math.max(.001,p)})`);g.setAttribute('opacity',oD);});});
+function TONE(t){return t<1.45?'light':'dark';}

@@ -1,0 +1,28 @@
+<style>#bg{position:absolute;inset:0;background:#e6eadf}</style>
+<div id="stage"><div id="bg"></div><div id="world"><svg id="scene"><g id="set"></g><g id="pl"></g><g id="dr"></g><g id="ch"></g></svg></div></div>
+<!--JS-->
+GRAIN.op=.08;const S=$('#set');const sun=svg('circle',{r:120,fill:'#f3c98b'},S);svg('path',{d:'M-400 1180C0 980 400 1120 700 1020S1300 1080 1500 1000V2100H-400Z',fill:'#c9dccb'},S);
+const cl1=[[200,470,1],[820,400,.8]].map(a=>{const g=svg('g',{},S);[[0,0,60],[70,-24,78],[150,0,56]].forEach(c=>svg('circle',{cx:c[0],cy:c[1],r:c[2],fill:'#fffaf4'},g));svg('rect',{x:-58,y:0,width:262,height:58,rx:29,fill:'#fffaf4'},g);g._a=a;return g;});
+svg('path',{d:'M-60 780H470L400 640H10Z',fill:'#CC736E'},S);svg('rect',{x:-20,y:780,width:450,height:620,fill:'#f6ece0'},S);svg('rect',{x:120,y:1010,width:190,height:390,rx:10,fill:'#347F70'},S);svg('circle',{cx:280,cy:1215,r:11,fill:'#f3c14b'},S);const sg=svg('g',{transform:'translate(215 890)'},S);svg('rect',{x:-185,y:-48,width:370,height:92,rx:16,fill:'#2D2729'},sg);svgText('CONSULTORIO',sg,{'text-anchor':'middle',y:22,'font-family':FAM.display,'font-weight':700,'font-size':62,fill:'#f6ece0'});
+svg('rect',{x:-600,y:1400,width:2400,height:900,fill:'#a9c7a5'},S);svg('rect',{x:-600,y:1400,width:2400,height:20,fill:'#8fb38c'},S);
+const P=planta($('#pl'),{x:775,y:1108,s:.9,c:{stem:'#2c6b5c',leaf:'#347F70',leaf2:'#6cb193',dry:'#b99c6c',petal:'#e2665e',petal2:'#f6b7a8',center:'#f3c14b',pot:'#c9674f',rim:'#db7f66',potS:'#7c3a2c'},vein:'#dff0e6'});
+const bird=svg('path',{fill:'none',stroke:'#2D2729','stroke-width':6,'stroke-linecap':'round'},S);
+const C=$('#ch'),limb=(c,w)=>svg('path',{fill:'none',stroke:c,'stroke-width':w,'stroke-linecap':'round','stroke-linejoin':'round'},C);
+const aB=limb('#1f5f53',44),lB=limb('#2b3a55',54),sB=svg('path',{fill:'#2D2729'},C),lF=limb('#35476a',54),sF=svg('path',{fill:'#2D2729'},C),bodyP=svg('path',{fill:'#347F70'},C),hd=svg('g',{},C);
+svg('rect',{x:-20,y:40,width:40,height:60,fill:'#b97a56'},hd);svg('ellipse',{rx:74,ry:82,fill:'#c98a64'},hd);svg('path',{d:'M-78 -6C-92 -110 62 -126 78 -28C40 -54 -20 -40 -40 -10C-44 12 -58 26 -70 22Z',fill:'#2b2220'},hd);const ey=[12,52].map(x=>svg('ellipse',{cx:x,cy:-2,rx:7,ry:9,fill:'#2b2220'},hd)),mo=svg('path',{fill:'none',stroke:'#2b2220','stroke-width':6,'stroke-linecap':'round'},hd);svg('circle',{cx:-62,cy:8,r:16,fill:'#c98a64'},hd);
+const can=regadera(C,{a:'#4d8fc0',b:'#3a749f'}),aF=limb('#3f9483',44),hn=svg('circle',{r:25,fill:'#c98a64'},C),dr=gotas($('#dr'),'#4d8fc0',5);
+const px=t=>lerp(-260,330,EZ.sio(cl((t-.4)/1.9)))-lerp(0,200,EZ.sio(cl((t-4.1)/1)))+lerp(0,200,EZ.sio(cl((t-5.95)/.75)));
+const knee=(h,f,l,d)=>{const m=mix2(h,f,.5),L=Math.hypot(f[0]-h[0],f[1]-h[1]),k=Math.sqrt(Math.max(0,l*l-L*L/4));return[m[0]+d*k,m[1]];};
+camSet({s:1.1,fx:470,fy:1010});shot(.3,2,{s:1,fx:540,fy:960});shot(4.3,1.1,{s:1.35,fx:680,fy:1130});shot(5.9,.9,{s:1.1,fx:590,fy:1040});shot(8.1,1.2,{s:1.04,fx:560,fy:960});
+ON(t=>{P.upd(t);sun.setAttribute('cx',820);sun.setAttribute('cy',620-60*ramp(t,6,9)+40*ramp(t,4,5.5));cl1.forEach((g,k)=>g.setAttribute('transform',`translate(${g._a[0]+t*14*(k?-1:1)} ${g._a[1]}) scale(${g._a[2]})`));
+ const bx=200+t*70,by=560+20*Math.sin(t*2),f=18*Math.sin(t*9);bird.setAttribute('d',`M${bx-46} ${by-f}Q${bx-20} ${by-20-f*.3} ${bx} ${by}Q${bx+20} ${by-20-f*.3} ${bx+46} ${by-f}`);
+ const x=px(t),v=(px(t+.04)-px(t-.04))/.08,wk=cl(Math.abs(v)/160),ph=x/46,bob=Math.abs(Math.sin(ph))*-10*wk+3*Math.sin(t*2.2),jy=-60*Math.abs(Math.sin(cl((t-8.4)/1.35)*Math.PI*2))*(t>8.4&&t<9.75?1:0),y=1430+jy,H=[x,y-290+bob],sh=[x+4,y-520+bob],sad=ramp(t,4.7,5.2)*(1-ramp(t,6,6.4)),joy=ramp(t,8.3,8.6);
+ const foot=p=>[x+Math.sin(p)*78*wk+(p===ph?22:-22)*(1-wk),y-18-Math.max(0,Math.cos(p))*46*wk];const A=foot(ph),B2=foot(ph+Math.PI);
+ [[lF,sF,A],[lB,sB,B2]].forEach(([l,s,q])=>{const k=knee(H,q,142,1);l.setAttribute('d',`M${H}L${k}L${q}`);s.setAttribute('d',`M${q[0]-26} ${q[1]-14}h44q44 6 44 36h-88z`);});
+ bodyP.setAttribute('d',`M${sh[0]-62} ${sh[1]}Q${sh[0]} ${sh[1]-34} ${sh[0]+62} ${sh[1]}L${H[0]+58} ${H[1]+26}Q${H[0]} ${H[1]+44} ${H[0]-58} ${H[1]+26}Z`);
+ hd.setAttribute('transform',`translate(${sh[0]+10} ${sh[1]-108+sad*16}) rotate(${sad*16-joy*6+2*Math.sin(t*2)})`);const bl=(t%2.7)<.12?.1:1;ey.forEach(e=>e.setAttribute('ry',joy>.5?3:9*bl));mo.setAttribute('d',`M8 34Q32 ${lerp(lerp(44,24,sad),62,joy)} 56 34`);
+ const pour=(ramp(t,3.3,3.55)-ramp(t,3.95,4.2))+(ramp(t,6.6,6.9)-ramp(t,8.1,8.35)),s=[sh[0]+46,sh[1]+30],car=[x+70,y-300+bob+14*Math.sin(ph)*wk],up=[x+150,y-690],hnd=mix2(car,up,pour);const el=knee(s,hnd,130,-1);el[1]+=70*(1-pour)*(1-joy);aF.setAttribute('d',`M${s}Q${el[0]+60} ${el[1]+40} ${hnd}`);hn.setAttribute('cx',hnd[0]);hn.setAttribute('cy',hnd[1]);
+ const bh=mix2([x-80-40*Math.sin(ph)*wk,y-320+bob],[x-90,y-750],joy);aB.setAttribute('d',`M${sh[0]-46} ${sh[1]+30}Q${x-130} ${lerp(y-430,y-600,joy)} ${bh}`);
+ const cr=lerp(0,28,pour);can.setAttribute('transform',`translate(${hnd[0]} ${hnd[1]}) rotate(${cr}) scale(-.82 .82) translate(-280 140)`);const a=cr*Math.PI/180,q=[-280*-.82,140*.82];const tip=[hnd[0]+q[0]*Math.cos(a)-q[1]*Math.sin(a),hnd[1]+q[0]*Math.sin(a)+q[1]*Math.cos(a)];
+ dr(t,t<5?3.5:6.85,t<5?3.9:8.1,tip,230,70);});
+function TONE(){return 'light';}

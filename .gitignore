@@ -1,2 +1,4 @@
 __pycache__/
 .DS_Store
+# fotos con licencia: no van al repositorio (ver el LEEME de la carpeta)
+assets/presentacion/bang/img/*.jpg

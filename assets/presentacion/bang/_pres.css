@@ -1,0 +1,21 @@
+#pz{position:absolute;left:60px;right:60px;top:130px;height:1430px;box-sizing:border-box;padding:70px 64px;background:var(--light);color:var(--dark);border-radius:36px;transform-origin:50% 50%;visibility:hidden;z-index:5}
+#pz section{position:absolute;inset:70px 64px;opacity:0}
+#pz .fr{font-family:var(--f-display);font-weight:700;line-height:1.02;display:flex;flex-direction:column;justify-content:center;gap:26px}
+#pz .fr div{white-space:nowrap;transform-origin:0 50%}#pz .fr div:last-child{color:var(--accent)}
+#pz .co{display:flex;flex-direction:column;gap:22px}#pz .co div{flex:1;border-radius:calc(var(--pr)*1px);display:flex;align-items:flex-end;justify-content:space-between;padding:28px 36px;box-shadow:inset 0 0 0 3px rgba(128,120,115,.25);font:700 56px var(--f-display);transform-origin:0 50%}
+#pz .co div:first-child{flex:1.6;font-size:72px}#pz .co b{font:400 34px var(--f-mono)}
+#pz .ti small{display:block;font:400 32px var(--f-mono);color:var(--mute)}#pz .ti .aa{font:700 270px/1 var(--f-display);color:var(--accent);margin:10px 0 24px}#pz .ti .tt{font:700 84px/1.04 var(--f-display)}#pz .ti hr{border:0;height:4px;background:var(--mute);opacity:.5;margin:54px 0 40px;transform-origin:0 50%}#pz .ti p{font:400 46px/1.36 var(--f-body);margin:22px 0 0}
+#op{position:absolute;left:130px;right:130px;top:1030px;display:flex;flex-direction:column;gap:26px;z-index:6}
+#op div{font:700 56px var(--f-body);text-align:center;padding:32px;border-radius:70px;opacity:0}
+#op div:nth-child(1){background:var(--accent)}#op div:nth-child(2){background:var(--accent2)}#op div:nth-child(3){background:var(--dark)}
+/* la placa, vestida como cada estilo */
+.pz-bloques #pz{border-radius:0;left:0;right:0;padding:90px 80px}.pz-bloques #pz section{inset:90px 80px}.pz-bloques #op div{border-radius:0}
+.pz-degrade #pz{background:rgba(255,250,244,.94);border-radius:80px;box-shadow:0 0 160px rgba(255,226,196,.35)}
+.pz-interfaz #pz{border-radius:64px;box-shadow:0 60px 120px rgba(10,30,25,.35)}
+.pz-vector #pz{border:7px solid var(--dark);box-shadow:18px 18px 0 var(--accent2);border-radius:60px}.pz-vector #op div{border:7px solid var(--dark)}
+.pz-accion #pz{border-radius:40px;box-shadow:0 24px 60px rgba(60,40,30,.25)}
+.pz-escenario #pz{border-radius:28px}
+.pz-collage #pz{border-radius:6px;box-shadow:0 22px 46px rgba(80,50,20,.28);outline:14px solid #fffdf8}.pz-collage #pz::before{content:"";position:absolute;left:50%;top:-44px;width:260px;height:70px;margin-left:-130px;background:rgba(240,220,160,.85);transform:rotate(-3deg)}
+.pz-periodismo #pz{border-radius:0;border-top:26px solid var(--accent2)}.pz-periodismo #op div{border-radius:0}
+.pz-catalogo #pz{background:#fff;border:3px dashed var(--mute);border-radius:24px}
+.pz-grabado #pz{border-radius:0;border:4px double var(--dark);outline:3px solid var(--dark);outline-offset:10px}.pz-grabado #op div{border-radius:0}
